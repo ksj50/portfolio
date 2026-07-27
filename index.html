@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>홍길동 | 항공우주공학 & 바이브코딩 포트폴리오</title>
+  <meta name="description" content="홍길동의 항공우주공학, 3D 모델링, 드론 시스템, 바이브 코딩 웹/앱 개발 통합 포트폴리오 사이트">
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Modular Main CSS Manifest -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- HUD Background FX -->
+  <div class="hud-grid"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- Header / Navigation -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-rocket"></i></span>
+        <span class="logo-text">HONG GIL-DONG <span class="badge">AERO & DEV</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#timeline" class="nav-link">Timeline</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-theme-toggle" id="themeToggleBtn" title="다크/라이트 테마 전환">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <button class="btn btn-outline" id="downloadResumeBtn">
+          <i class="fa-solid fa-file-pdf"></i> 이력서 다운로드
+        </button>
+        <div class="social-links">
+          <a href="https://github.com" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="mailto:gil-dong@example.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+        <button class="btn-admin-trigger" id="openAdminBtn" title="관리자 페이지 (자기소개 편집)">
+          <i class="fa-solid fa-lock"></i> <span class="admin-badge">Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="status-indicator">
+          <span class="pulse-dot"></span> Available for Hire & Aerospace / IT Tech Projects
+        </div>
+        <h1 class="hero-title">
+          항공우주공학의 <span class="text-glow-cyan">정밀함</span>과<br>
+          바이브 코딩의 <span class="text-glow-purple">실행력</span>
+        </h1>
+        <p class="hero-desc">
+          안녕하세요, 항공우주 및 기계공학부 전공자 <strong>홍길동</strong>입니다.<br>
+          3D 모델링 및 메카니즘 설계부터 드론 자율제어 시스템, AI 조력 바이브 코딩 기반의 웹/앱 서비스 개발까지 한눈에 확인하고 직접 체험해 보세요.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#timeline" class="btn btn-primary">
+            <i class="fa-solid fa-timeline"></i> 활동 타임라인 보기
+          </a>
+          <a href="#projects" class="btn btn-secondary">
+            <i class="fa-solid fa-cubes"></i> 작업물 둘러보기
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num" data-count="12">12+</span>
+            <span class="stat-label">진행한 프로젝트</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">3D/Drone</span>
+            <span class="stat-label">기계 & 항공 특화</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">Vibe Coding</span>
+            <span class="stat-label">신속한 웹/앱 구현</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="tech-card-wrapper">
+          <div class="tech-card-glow"></div>
+          <div class="tech-card">
+            <div class="card-hud-header">
+              <span class="hud-tag">AEROSPACE & MECHANICAL HUB</span>
+              <span class="hud-status">ONLINE</span>
+            </div>
+            <div class="avatar-ring">
+              <div class="avatar-box">
+                <i class="fa-solid fa-user-astronaut avatar-icon"></i>
+              </div>
+            </div>
+            <h3 class="user-name">홍길동 (Hong Gil-Dong)</h3>
+            <p class="user-sub">항공우주공학 전공 | 융합형 엔지니어</p>
+            <div class="skill-chips">
+              <span class="chip chip-cyan"><i class="fa-solid fa-plane"></i> Aerospace</span>
+              <span class="chip chip-purple"><i class="fa-solid fa-cubes"></i> 3D CAD</span>
+              <span class="chip chip-blue"><i class="fa-solid fa-drone"></i> Drone Tech</span>
+              <span class="chip chip-green"><i class="fa-solid fa-code"></i> Vibe Coding</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Self-Introduction Section -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-id-card"></i> ABOUT ME</div>
+        <h2 class="section-title">자기소개 & 핵심 역량</h2>
+        <p class="section-subtitle">관리자 페이지에서 나만 언제든지 수정할 수 있는 자기소개 영역입니다.</p>
+      </div>
+
+      <div class="about-card glass-panel">
+        <div class="about-card-header">
+          <div class="author-badge">
+            <i class="fa-solid fa-user-check"></i> 홍길동 프로필
+          </div>
+          <div class="editable-notice" id="editableNotice">
+            <i class="fa-solid fa-shield-halved"></i> 관리자 전용 편집 가능 항목
+          </div>
+        </div>
+
+        <div class="about-body">
+          <h3 class="about-headline" id="aboutHeadlineDisplay">
+            "공학적 직관과 최신 IT 기술을 결합하여 가치를 창출합니다."
+          </h3>
+          <p class="about-text" id="aboutTextDisplay">
+            항공우주및기계공학부에서 역학, 3D 모델링, 항공 제어 시스템의 기초를 탄탄히 다졌습니다. 
+            또한 바이브 코딩(Vibe Coding)을 활용하여 아이디어를 신속하게 실제 작동하는 웹 서비스 및 모바일 앱으로 실체화하는 능력을 갖췄습니다.<br>
+            사기업 면접관분들이 직관적으로 경험하실 수 있도록 시연 가능성과 완성도를 최우선으로 생각합니다.
+          </p>
+
+          <div class="skills-wrapper">
+            <h4 class="skills-title"><i class="fa-solid fa-microchip"></i> 핵심 활용 분야 & 기술</h4>
+            <div class="skills-tags" id="skillsTagsContainer">
+              <span class="tag"><i class="fa-solid fa-compass-drafting"></i> 3D 모델링 (CATIA / Inventor)</span>
+              <span class="tag"><i class="fa-solid fa-drone"></i> 드론 프레임 설계 & 제어</span>
+              <span class="tag"><i class="fa-solid fa-gears"></i> 메카니즘 구조 분석</span>
+              <span class="tag"><i class="fa-solid fa-bolt"></i> Vibe Coding (AI-Assisted Dev)</span>
+              <span class="tag"><i class="fa-brands fa-html5"></i> Web App (HTML5 / JS / CSS)</span>
+              <span class="tag"><i class="fa-solid fa-mobile-screen"></i> 모바일 인터페이스 프로토타이핑</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Storyboard Section -->
+  <section class="timeline-section" id="timeline">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-clock-rotate-left"></i> STORYBOARD</div>
+        <h2 class="section-title">연도별 활동 & 프로젝트 타임라인</h2>
+        <p class="section-subtitle">시간 흐름에 따른 성장 스토리와 대표 작업물을 확인하세요.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">전체 보기</button>
+        <button class="filter-btn" data-filter="aero">🚀 항공우주 & 드론</button>
+        <button class="filter-btn" data-filter="mech">🛠 기계 & 3D 모델링</button>
+        <button class="filter-btn" data-filter="vibe">💻 바이브 코딩 (웹/앱)</button>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-line"></div>
+
+        <!-- Timeline Node 1 (2026) -->
+        <div class="timeline-item" data-category="vibe">
+          <div class="timeline-dot"><i class="fa-solid fa-code"></i></div>
+          <div class="timeline-content glass-panel">
+            <div class="timeline-date">2026.04 ~ 현재</div>
+            <div class="timeline-tags">
+              <span class="badge badge-vibe">바이브 코딩</span>
+              <span class="badge badge-tech">웹/앱 개발</span>
+            </div>
+            <h3 class="timeline-title">융합형 하이테크 포트폴리오 웹사이트 & 앱 프로토타입 구축</h3>
+            <p class="timeline-desc">
+              AI 바이브 코딩 기법을 적용하여 자신의 전공 작업물과 기계/드론 프로젝트를 반응형 웹 인터페이스 및 앱 형태로 구현.
+            </p>
+            <div class="timeline-actions">
+              <button class="btn btn-sm btn-primary open-modal-btn" data-id="p1">
+                <i class="fa-solid fa-eye"></i> 자세히 보기 (Modal)
+              </button>
+              <a href="https://ai.studio/apps/ff12c648-8c84-444f-a1ce-fa870ec26b11" target="_blank" class="btn btn-sm btn-outline">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Node 2 (2025) -->
+        <div class="timeline-item" data-category="aero">
+          <div class="timeline-dot"><i class="fa-solid fa-drone"></i></div>
+          <div class="timeline-content glass-panel">
+            <div class="timeline-date">2025.09 ~ 2025.12</div>
+            <div class="timeline-tags">
+              <span class="badge badge-aero">항공우주/드론</span>
+              <span class="badge badge-mech">3D 모델링</span>
+            </div>
+            <h3 class="timeline-title">자율비행 소형 쿼드콥터 드론 프레임 설계 & 제어 제안</h3>
+            <p class="timeline-desc">
+              경량화 카본/3D 프린팅 합성 프레임 구조 해석 및 비행 안정성 검증. 모바일 웹 인터페이스 연동 제어 프로토타입 작성.
+            </p>
+            <div class="timeline-actions">
+              <button class="btn btn-sm btn-primary open-modal-btn" data-id="p2">
+                <i class="fa-solid fa-eye"></i> 자세히 보기 (Modal)
+              </button>
+              <a href="https://ai.studio/apps/ff12c648-8c84-444f-a1ce-fa870ec26b11" target="_blank" class="btn btn-sm btn-outline">
+                <i class="fa-solid fa-file-powerpoint"></i> 설계서 보기
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Node 3 (2025) -->
+        <div class="timeline-item" data-category="mech">
+          <div class="timeline-dot"><i class="fa-solid fa-gear"></i></div>
+          <div class="timeline-content glass-panel">
+            <div class="timeline-date">2025.03 ~ 2025.06</div>
+            <div class="timeline-tags">
+              <span class="badge badge-mech">기계/3D모델링</span>
+            </div>
+            <h3 class="timeline-title">정밀 감속 기어박스 3D CAD 모델링 & 간섭 분석</h3>
+            <p class="timeline-desc">
+              CATIA 및 Inventor를 활용한 2단 유성기어 감속기 정밀 3D 모델링. 기어 치형 간섭 체크 및 간이 응력 해석 수행.
+            </p>
+            <div class="timeline-actions">
+              <button class="btn btn-sm btn-primary open-modal-btn" data-id="p3">
+                <i class="fa-solid fa-eye"></i> 자세히 보기 (Modal)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Node 4 (2024) -->
+        <div class="timeline-item" data-category="aero">
+          <div class="timeline-dot"><i class="fa-solid fa-shuttle-space"></i></div>
+          <div class="timeline-content glass-panel">
+            <div class="timeline-date">2024.09 ~ 2024.12</div>
+            <div class="timeline-tags">
+              <span class="badge badge-aero">항공우주</span>
+            </div>
+            <h3 class="timeline-title">모형 로켓 공기역학 핑거 핀(Fin) 형상 최적화 연구</h3>
+            <p class="timeline-desc">
+              공력 특성을 고려한 핀 형상 3D CAD 기하학 생성 및 풍동 실험 데이터를 바탕으로 한 종동역학 해석 참여.
+            </p>
+            <div class="timeline-actions">
+              <button class="btn btn-sm btn-primary open-modal-btn" data-id="p4">
+                <i class="fa-solid fa-eye"></i> 자세히 보기 (Modal)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Grid Showcase -->
+  <section class="projects-section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-cubes"></i> WORKS GALLERY</div>
+        <h2 class="section-title">주요 작업물 갤러리</h2>
+        <p class="section-subtitle">카드 형태로 한눈에 살펴볼 수 있는 주요 프로젝트 모음입니다.</p>
+      </div>
+
+      <div class="project-grid">
+        <!-- Card.js renderProjectGallery 동적 생성 구역 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Guestbook Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-paper-plane"></i> CONTACT & RECRUITER FORM</div>
+        <h2 class="section-title">면접관 & 방문자 전용 문의하기</h2>
+        <p class="section-subtitle">20-30대 사기업 면접관분들의 채용 제안 및 커피챗 문의를 환영합니다.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card glass-panel">
+          <h3 class="info-title"><i class="fa-solid fa-address-card"></i> 홍길동 연락처 정보</h3>
+          <p class="info-desc">언제든지 편하게 연락주시면 신속하게 답변드리겠습니다.</p>
+          
+          <ul class="contact-list">
+            <li>
+              <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <span class="label">이메일</span>
+                <span class="val">gil-dong.hong@aero-tech.com</span>
+              </div>
+            </li>
+            <li>
+              <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <span class="label">전화번호</span>
+                <span class="val">010-1234-5678</span>
+              </div>
+            </li>
+            <li>
+              <div class="icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div>
+                <span class="label">전공 학과</span>
+                <span class="val">항공우주및기계공학부 (항공우주공학 전공)</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="download-box">
+            <button class="btn btn-primary btn-full" id="contactDownloadResume">
+              <i class="fa-solid fa-file-arrow-down"></i> 홍길동 이력서(PDF) 즉시 다운로드
+            </button>
+          </div>
+        </div>
+
+        <!-- Message Form -->
+        <div class="contact-form-card glass-panel">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="senderName"><i class="fa-solid fa-user"></i> 이름 / 면접관 성함 *</label>
+              <input type="text" id="senderName" class="form-control" placeholder="예: 김면접 (XX전자 HR팀)" required>
+            </div>
+            <div class="form-group">
+              <label for="senderEmail"><i class="fa-solid fa-at"></i> 회신받으실 이메일 / 연락처 *</label>
+              <input type="text" id="senderEmail" class="form-control" placeholder="example@company.com" required>
+            </div>
+            <div class="form-group">
+              <label for="senderMessage"><i class="fa-solid fa-comment-dots"></i> 메시지 내용 *</label>
+              <textarea id="senderMessage" class="form-control" rows="4" placeholder="채용 관련 제안 또는 포트폴리오 피드백을 자유롭게 남겨주세요." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-secondary btn-full">
+              <i class="fa-solid fa-paper-plane"></i> 메시지 남기기 (전송)
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <p>&copy; 2026 HONG GIL-DONG. All Rights Reserved.</p>
+        <p class="sub">Designed with High-Tech Futuristic Theme & Vibe Coding.</p>
+      </div>
+      <div class="footer-right">
+        <a href="#about">About</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#projects">Projects</a>
+        <a href="#" id="openAdminFooterBtn"><i class="fa-solid fa-key"></i> Admin Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box glass-panel">
+      <button class="modal-close" id="closeProjectModal">&times;</button>
+      <div class="modal-header">
+        <span class="badge" id="modalBadge">PROJECT DETAILS</span>
+        <h2 class="modal-title" id="modalTitle">프로젝트 상세 제목</h2>
+      </div>
+      <div class="modal-body">
+        <div class="modal-image-box" id="modalImageBox">
+          <i class="fa-solid fa-microchip modal-default-icon"></i>
+        </div>
+        <div class="modal-section">
+          <h4><i class="fa-solid fa-circle-info"></i> 프로젝트 개요</h4>
+          <p id="modalOverview">개요 설명이 들어갑니다.</p>
+        </div>
+        <div class="modal-section">
+          <h4><i class="fa-solid fa-check-double"></i> 주요 역할 및 핵심 성과</h4>
+          <ul id="modalRoleList" class="modal-list">
+            <!-- Dynamic JS items -->
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4><i class="fa-solid fa-laptop-code"></i> 사용 기술 및 도구</h4>
+          <div id="modalTechTags" class="modal-tags"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="https://ai.studio/apps/ff12c648-8c84-444f-a1ce-fa870ec26b11" id="modalLiveBtn" class="btn btn-primary" target="_blank">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> 시연/배포 링크 이동
+        </a>
+        <button class="btn btn-outline" id="closeProjectModalBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login & Edit Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box glass-panel modal-admin">
+      <button class="modal-close" id="closeAdminModal">&times;</button>
+      
+      <!-- State 1: Admin Login View -->
+      <div id="adminLoginView">
+        <div class="modal-header">
+          <span class="badge badge-vibe"><i class="fa-solid fa-shield-halved"></i> ADMIN SECURITY</span>
+          <h2 class="modal-title">나만 편집가능한 자기소개 로그인</h2>
+        </div>
+        <div class="modal-body">
+          <p class="admin-hint-text">
+            홍길동 본인 전용 관리자 페이지입니다.<br>
+            비밀번호를 입력하시면 자기소개글 및 역량을 실시간으로 수정하실 수 있습니다.
+          </p>
+          <div class="form-group">
+            <label for="adminPassword"><i class="fa-solid fa-key"></i> 관리자 비밀번호</label>
+            <input type="password" id="adminPassword" class="form-control" placeholder="비밀번호 입력 (기본값: admin123)">
+            <span class="password-hint">💡 테스트용 초기 비밀번호: <code>admin123</code></span>
+          </div>
+          <div id="adminLoginError" class="error-msg" style="display:none;">비밀번호가 일치하지 않습니다.</div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary btn-full" id="submitAdminLogin">
+            <i class="fa-solid fa-right-to-bracket"></i> 로그인 및 편집기 열기
+          </button>
+        </div>
+      </div>
+
+      <!-- State 2: Admin Edit View (Visible after login) -->
+      <div id="adminEditView" style="display: none;">
+        <div class="modal-header">
+          <span class="badge badge-green"><i class="fa-solid fa-user-gear"></i> EDIT MODE ACTIVE</span>
+          <h2 class="modal-title">자기소개 실시간 편집기</h2>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="editHeadline"><i class="fa-solid fa-heading"></i> 대표 타이틀 문구</label>
+            <input type="text" id="editHeadline" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="editText"><i class="fa-solid fa-align-left"></i> 본문 자기소개 내용</label>
+            <textarea id="editText" class="form-control" rows="5"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="editSkills"><i class="fa-solid fa-tags"></i> 역량 스킬 태그 (쉼표로 구분)</label>
+            <input type="text" id="editSkills" class="form-control" placeholder="3D 모델링, 드론 제어, Vibe Coding...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="saveAdminChanges">
+            <i class="fa-solid fa-floppy-disk"></i> 변경사항 즉시 저장
+          </button>
+          <button class="btn btn-outline" id="logoutAdmin">
+            <i class="fa-solid fa-right-from-bracket"></i> 로그아웃
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Entry Script (ES Modules) -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

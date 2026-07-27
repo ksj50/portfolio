@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>홍길동 포트폴리오 | UI 컴포넌트 디자인 데모 페이지</title>
+  <meta name="description" content="design.md 디자인 가이드 시스템 컴포넌트 라이브 데모 쇼케이스">
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 메인 CSS 통합 매니페스트 -->
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 데모 전용 레이아웃 스타일 */
+    .demo-header {
+      padding: 30px 0;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 40px;
+    }
+    .demo-nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .demo-section {
+      margin-bottom: 60px;
+      padding: 32px;
+    }
+    .demo-title {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--cyan-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 10px;
+    }
+    .demo-subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .demo-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .demo-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .demo-label {
+      font-family: var(--font-code);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      min-width: 140px;
+    }
+    .code-box {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: var(--cyan-primary);
+      border: 1px solid var(--border-color);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HUD 배경 그래픽 효과 -->
+  <div class="hud-grid"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- 데모 헤더 영역 -->
+  <header class="demo-header">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h1 style="font-family:var(--font-heading); font-size:1.8rem;">
+            🎨 UI Design System <span class="text-glow-cyan">Component Showcase</span>
+          </h1>
+          <p style="color:var(--text-muted); font-size:0.95rem;">
+            design.md 규격을 바탕으로 분리 및 생성된 모든 UI 컴포넌트의 디자인과 동작을 테스트합니다.
+          </p>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <button class="btn-theme-toggle" id="themeToggleBtn" title="다크/라이트 테마 전환">
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <a href="index.html" class="btn btn-outline">
+            <i class="fa-solid fa-house"></i> 포트폴리오 메인으로
+          </a>
+        </div>
+      </div>
+
+      <!-- 바로가기 탭 내비게이션 -->
+      <div class="demo-nav">
+        <a href="#demo-typo" class="btn btn-sm btn-outline"><i class="fa-solid fa-font"></i> 타이포그래피</a>
+        <a href="#demo-buttons" class="btn btn-sm btn-outline"><i class="fa-solid fa-toggle-on"></i> 버튼 컴포넌트</a>
+        <a href="#demo-badges" class="btn btn-sm btn-outline"><i class="fa-solid fa-tags"></i> 배지 & 칩</a>
+        <a href="#demo-cards" class="btn btn-sm btn-outline"><i class="fa-solid fa-cubes"></i> 카드 & 패널</a>
+        <a href="#demo-forms" class="btn btn-sm btn-outline"><i class="fa-solid fa-pen-to-square"></i> 폼 컨트롤</a>
+        <a href="#demo-modals" class="btn btn-sm btn-outline"><i class="fa-solid fa-window-restore"></i> 모달 & 알림</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 타이포그래피 세션 -->
+    <section class="demo-section glass-panel" id="demo-typo">
+      <h2 class="demo-title"><i class="fa-solid fa-font"></i> 1. 타이포그래피 시스템 (Typography)</h2>
+      <p class="demo-subtitle">Space Grotesk(영문/숫자 헤딩), Noto Sans KR(한글 본문), Fira Code(기술 코드/태그) 폰트 스택</p>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div>
+          <span class="demo-label">Display H1 (44px / Space Grotesk)</span>
+          <h1 style="font-family:var(--font-heading); font-size:2.75rem; font-weight:800;">
+            항공우주공학의 <span class="text-glow-cyan">정밀함</span> & 바이브 코딩
+          </h1>
+        </div>
+
+        <div>
+          <span class="demo-label">Heading H2 (32px / Space Grotesk)</span>
+          <h2 style="font-family:var(--font-heading); font-size:2.0rem; font-weight:700;">
+            연도별 활동 & 프로젝트 타임라인
+          </h2>
+        </div>
+
+        <div>
+          <span class="demo-label">Heading H3 (22px / Space Grotesk)</span>
+          <h3 style="font-family:var(--font-heading); font-size:1.375rem; font-weight:700;">
+            자율비행 소형 쿼드콥터 드론 프레임 설계
+          </h3>
+        </div>
+
+        <div>
+          <span class="demo-label">Body Regular (15px / Noto Sans KR)</span>
+          <p style="font-family:var(--font-body); font-size:0.9375rem; color:var(--text-main);">
+            안녕하세요, 항공우주 및 기계공학부 전공자 홍길동입니다. 3D CAD 모델링부터 드론 자율제어 시스템, AI 조력 바이브 코딩 기반의 웹/앱 개발까지 수행합니다.
+          </p>
+        </div>
+
+        <div>
+          <span class="demo-label">Code & Tag (13px / Fira Code)</span>
+          <p style="font-family:var(--font-code); font-size:0.8125rem; color:var(--cyan-primary);">
+            const techStack = ['CATIA_V5', '3D_Printing', 'Vibe_Coding', 'ES6_Modules'];
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 버튼 컴포넌트 세션 -->
+    <section class="demo-section glass-panel" id="demo-buttons">
+      <h2 class="demo-title"><i class="fa-solid fa-toggle-on"></i> 2. 버튼 컴포넌트 세션 (Button Specs)</h2>
+      <p class="demo-subtitle">Large(48px), Medium(40px), Small(32px) 규격 및 Primary, Secondary, Outline, Theme Toggle</p>
+
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <!-- 버튼 크기 규격 -->
+        <div>
+          <div class="demo-label">버튼 규격별 (Large / Medium / Small)</div>
+          <div class="demo-row">
+            <button class="btn btn-primary btn-lg"><i class="fa-solid fa-rocket"></i> Large (48px)</button>
+            <button class="btn btn-primary btn-md"><i class="fa-solid fa-rocket"></i> Medium (40px)</button>
+            <button class="btn btn-primary btn-sm"><i class="fa-solid fa-rocket"></i> Small (32px)</button>
+          </div>
+        </div>
+
+        <!-- 버튼 색상/타입 바리엔트 -->
+        <div>
+          <div class="demo-label">버튼 바리엔트 (Primary / Secondary / Outline / Admin)</div>
+          <div class="demo-row">
+            <button class="btn btn-primary" id="demoBtnPrimary">
+              <i class="fa-solid fa-plane-up"></i> Primary Cyan
+            </button>
+            <button class="btn btn-secondary" id="demoBtnSecondary">
+              <i class="fa-solid fa-bolt"></i> Secondary Purple
+            </button>
+            <button class="btn btn-outline" id="demoBtnOutline">
+              <i class="fa-solid fa-file-pdf"></i> Outline Glass
+            </button>
+            <button class="btn-admin-trigger" id="demoBtnAdmin">
+              <i class="fa-solid fa-lock"></i> Admin Security
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 배지 & 칩 세션 -->
+    <section class="demo-section glass-panel" id="demo-badges">
+      <h2 class="demo-title"><i class="fa-solid fa-tags"></i> 3. 배지 및 스킬 칩 컴포넌트 (Badges & Chips)</h2>
+      <p class="demo-subtitle">분야별 알약 배지(Badge), 스킬 칩(Chip), 사각형 기술 스택 태그(Tag)</p>
+
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div>
+          <div class="demo-label">분야별 알약 배지 (.badge)</div>
+          <div class="demo-row">
+            <span class="badge badge-aero"><i class="fa-solid fa-plane"></i> 항공우주 & 드론</span>
+            <span class="badge badge-mech"><i class="fa-solid fa-gear"></i> 기계 & 3D CAD</span>
+            <span class="badge badge-vibe"><i class="fa-solid fa-code"></i> 바이브 코딩</span>
+            <span class="badge badge-green"><i class="fa-solid fa-check"></i> 완료된 프로젝트</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="demo-label">히어로 캐릭터 스킬 칩 (.chip)</div>
+          <div class="demo-row">
+            <span class="chip chip-cyan"><i class="fa-solid fa-plane"></i> Aerospace</span>
+            <span class="chip chip-purple"><i class="fa-solid fa-cubes"></i> 3D CAD</span>
+            <span class="chip chip-blue"><i class="fa-solid fa-drone"></i> Drone Tech</span>
+            <span class="chip chip-green"><i class="fa-solid fa-code"></i> Vibe Coding</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="demo-label">기술 스택 태그 (.tag)</div>
+          <div class="demo-row">
+            <span class="tag"><i class="fa-solid fa-compass-drafting"></i> CATIA V5</span>
+            <span class="tag"><i class="fa-solid fa-gears"></i> Autodesk Inventor</span>
+            <span class="tag"><i class="fa-solid fa-bolt"></i> Vibe Coding (AI)</span>
+            <span class="tag"><i class="fa-brands fa-html5"></i> HTML5 / JS (ES6)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 카드 & 패널 세션 -->
+    <section class="demo-section glass-panel" id="demo-cards">
+      <h2 class="demo-title"><i class="fa-solid fa-cubes"></i> 4. 카드 및 패널 컴포넌트 (Cards & Glass Panels)</h2>
+      <p class="demo-subtitle">3D Glassmorphism 패널 및 주요 작업물 프로젝트 갤러리 카드</p>
+
+      <div class="demo-card-grid">
+        <!-- 렌더링된 프로젝트 카드 1 -->
+        <div class="project-card glass-panel" data-id="p1">
+          <div class="project-thumb thumb-vibe">
+            <div class="thumb-overlay">
+              <span class="btn-preview"><i class="fa-solid fa-magnifying-glass-plus"></i> 클릭하여 상세보기</span>
+            </div>
+            <i class="fa-solid fa-laptop-code thumb-icon"></i>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="badge badge-vibe">웹 & 모바일 앱</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3 class="project-title">하이테크 포트폴리오 웹/앱</h3>
+            <p class="project-brief">홍길동 개인 활동 및 3D/항공 프로젝트를 융합한 반응형 모던 포트폴리오.</p>
+            <div class="project-footer">
+              <span class="tech-used">HTML, CSS, JS, Admin Modal</span>
+              <span class="arrow-icon"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 렌더링된 프로젝트 카드 2 -->
+        <div class="project-card glass-panel" data-id="p2">
+          <div class="project-thumb thumb-aero">
+            <div class="thumb-overlay">
+              <span class="btn-preview"><i class="fa-solid fa-magnifying-glass-plus"></i> 클릭하여 상세보기</span>
+            </div>
+            <i class="fa-solid fa-drone thumb-icon"></i>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="badge badge-aero">드론 & 시스템</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3 class="project-title">자율비행 드론 프레임 & 제어</h3>
+            <p class="project-brief">경량 3D 프레임 설계와 모바일 웹 인터페이스를 통한 기체 제어 모듈.</p>
+            <div class="project-footer">
+              <span class="tech-used">CATIA, Arduino, Web Controller</span>
+              <span class="arrow-icon"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 폼 컨트롤 세션 -->
+    <section class="demo-section glass-panel" id="demo-forms">
+      <h2 class="demo-title"><i class="fa-solid fa-pen-to-square"></i> 5. 폼 및 입력 필드 컴포넌트 (Form Controls)</h2>
+      <p class="demo-subtitle">텍스트 입력창, 텍스트에어리어, 비밀번호 입력창 및 포커스 글로우 상태</p>
+
+      <div style="max-width:600px;">
+        <div class="form-group">
+          <label for="demoInput"><i class="fa-solid fa-user"></i> 이름 / 면접관 성함 (기본 입력창)</label>
+          <input type="text" id="demoInput" class="form-control" placeholder="예: 김면접 (XX전자 HR팀)">
+        </div>
+
+        <div class="form-group">
+          <label for="demoPassword"><i class="fa-solid fa-key"></i> 관리자 비밀번호 (비밀번호 힌트 포함)</label>
+          <input type="password" id="demoPassword" class="form-control" value="admin123">
+          <span class="password-hint">💡 테스트용 초기 비밀번호: <code>admin123</code></span>
+        </div>
+
+        <div class="form-group">
+          <label for="demoTextarea"><i class="fa-solid fa-comment-dots"></i> 메시지 내용 (Textarea)</label>
+          <textarea id="demoTextarea" class="form-control" rows="3" placeholder="포트폴리오에 남길 메시지를 작성하세요."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 대화형 모달 & 알림 세션 -->
+    <section class="demo-section glass-panel" id="demo-modals">
+      <h2 class="demo-title"><i class="fa-solid fa-window-restore"></i> 6. 대화형 모달 & 토스트 알림 테스트 (Interactive Modals & Toast)</h2>
+      <p class="demo-subtitle">버튼을 클릭하여 실제 구축된 모달 팝업과 토스트 메시지를 실시간으로 확인해보세요.</p>
+
+      <div class="demo-row">
+        <button class="btn btn-primary" id="testProjectModalBtn">
+          <i class="fa-solid fa-eye"></i> 프로젝트 상세 모달 열기 (Project Detail Modal)
+        </button>
+        <button class="btn btn-secondary" id="testAdminModalBtn">
+          <i class="fa-solid fa-user-gear"></i> 관리자 편집 모달 열기 (Admin Modal)
+        </button>
+        <button class="btn btn-outline" id="testToastBtn">
+          <i class="fa-solid fa-bell"></i> 토스트 알림 메시지 띄우기 (Toast Test)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 모달 팝업 오버레이 ================= -->
+
+  <!-- 프로젝트 상세 모달 -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-box glass-panel">
+      <button class="modal-close" id="closeProjectModal">&times;</button>
+      <div class="modal-header">
+        <span class="badge badge-vibe" id="modalBadge">바이브 코딩 & 웹/앱</span>
+        <h2 class="modal-title" id="modalTitle">융합형 하이테크 포트폴리오 웹사이트 & 앱</h2>
+      </div>
+      <div class="modal-body">
+        <div class="modal-image-box" id="modalImageBox">
+          <i class="fa-solid fa-microchip modal-default-icon"></i>
+        </div>
+        <div class="modal-section">
+          <h4><i class="fa-solid fa-circle-info"></i> 프로젝트 개요</h4>
+          <p id="modalOverview">AI 조력 바이브 코딩(Vibe Coding) 기술을 활용하여 구현한 통합 포트폴리오입니다.</p>
+        </div>
+        <div class="modal-section">
+          <h4><i class="fa-solid fa-check-double"></i> 주요 역할 및 핵심 성과</h4>
+          <ul id="modalRoleList" class="modal-list">
+            <li>기획 및 PRD 작성</li>
+            <li>Glassmorphism 다크 테마 설계</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4><i class="fa-solid fa-laptop-code"></i> 사용 기술 및 도구</h4>
+          <div id="modalTechTags" class="modal-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">Vanilla CSS</span>
+            <span class="tag">JavaScript Modules</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="closeProjectModalBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 관리자 로그인/편집 모달 -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box glass-panel modal-admin">
+      <button class="modal-close" id="closeAdminModal">&times;</button>
+      <div class="modal-header">
+        <span class="badge badge-vibe"><i class="fa-solid fa-shield-halved"></i> ADMIN SECURITY</span>
+        <h2 class="modal-title">나만 편집가능한 자기소개 로그인</h2>
+      </div>
+      <div class="modal-body">
+        <p class="admin-hint-text">홍길동 본인 전용 관리자 수정을 위한 테스트 모달입니다.</p>
+        <div class="form-group">
+          <label for="adminPasswordDemo"><i class="fa-solid fa-key"></i> 관리자 비밀번호</label>
+          <input type="password" id="adminPasswordDemo" class="form-control" value="admin123">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-full" id="closeAdminDemoBtn">확인 및 닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 컨테이너 -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- 데모 동작 스크립트 모듈 -->
+  <script type="module">
+    import { showToastNotification } from './js/components/Toast.js';
+    import { openModal, closeModal } from './js/components/Modal.js';
+    import { initThemeSwitcher } from './js/components/Navbar.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // 테마 스위처 바인딩
+      initThemeSwitcher();
+
+      // 버튼 토스트 알림 대화식 테스트
+      document.getElementById('demoBtnPrimary')?.addEventListener('click', () => {
+        showToastNotification('🚀 Primary Cyan 버튼을 클릭하셨습니다!');
+      });
+      document.getElementById('demoBtnSecondary')?.addEventListener('click', () => {
+        showToastNotification('⚡ Secondary Purple 버튼을 클릭하셨습니다!');
+      });
+      document.getElementById('demoBtnOutline')?.addEventListener('click', () => {
+        showToastNotification('📄 이력서 다운로드 (Outline) 버튼 클릭!');
+      });
+      document.getElementById('demoBtnAdmin')?.addEventListener('click', () => {
+        showToastNotification('🔑 관리자 보안 인증 버튼 클릭!');
+      });
+      document.getElementById('testToastBtn')?.addEventListener('click', () => {
+        showToastNotification('✨ 토스트 메시지가 정상적으로 작동합니다!');
+      });
+
+      // 모달 테스트 이벤트
+      const projectModal = document.getElementById('projectModal');
+      const adminModal = document.getElementById('adminModal');
+
+      document.getElementById('testProjectModalBtn')?.addEventListener('click', () => {
+        openModal(projectModal);
+      });
+      document.getElementById('testAdminModalBtn')?.addEventListener('click', () => {
+        openModal(adminModal);
+      });
+
+      document.getElementById('closeProjectModal')?.addEventListener('click', () => closeModal(projectModal));
+      document.getElementById('closeProjectModalBtn')?.addEventListener('click', () => closeModal(projectModal));
+      document.getElementById('closeAdminModal')?.addEventListener('click', () => closeModal(adminModal));
+      document.getElementById('closeAdminDemoBtn')?.addEventListener('click', () => closeModal(adminModal));
+    });
+  </script>
+</body>
+</html>

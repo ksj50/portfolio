@@ -1,0 +1,85 @@
+/* ==========================================================================
+   배지 및 기술 칩 컴포넌트 스타일시트 (Badge & Chip Components)
+   - 분야별 배지 (항공우주, 기계, 바이브코딩, 완료)
+   - 히어로 섹션 스킬 칩 및 텍스트 태그
+   ========================================================================== */
+
+/* 기본 배지 컴포넌트 (알약형) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--cyan-primary);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+/* 1. 항공우주 & 드론 배지 */
+.badge-aero {
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--cyan-primary);
+  border-color: var(--cyan-primary);
+}
+
+/* 2. 기계 & 3D CAD 배지 */
+.badge-mech {
+  background: rgba(255, 184, 0, 0.15);
+  color: var(--amber-accent);
+  border-color: var(--amber-accent);
+}
+
+/* 3. 바이브 코딩 & 웹/앱 배지 */
+.badge-vibe {
+  background: rgba(112, 0, 255, 0.15);
+  color: #c084fc;
+  border-color: #a855f7;
+}
+
+/* 4. 활성/성공 그린 배지 */
+.badge-green {
+  background: rgba(0, 255, 170, 0.15);
+  color: var(--green-bright);
+  border-color: var(--green-bright);
+}
+
+/* 히어로 캐릭터 전용 스킬 칩 (Skill Chips) */
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip-cyan { background: rgba(0, 240, 255, 0.15); color: var(--cyan-primary); }
+.chip-purple { background: rgba(112, 0, 255, 0.15); color: #c084fc; }
+.chip-blue { background: rgba(0, 150, 255, 0.15); color: #60a5fa; }
+.chip-green { background: rgba(0, 255, 170, 0.15); color: var(--green-bright); }
+
+/* 일반 기술 태그 (Square Bordered Tag) */
+.tag {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

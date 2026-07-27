@@ -1,0 +1,48 @@
+/* ==========================================================================
+   토스트 메시지 알림 컴포넌트 스타일시트 (Toast Notification Component)
+   - 화면 우측 하단 고정 오버레이
+   - Slide-in Right 애니메이션 적용
+   ========================================================================== */
+
+/* 토스트 컨테이너 */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+/* 토스트 단일 알림 카디 */
+.toast {
+  pointer-events: auto;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--cyan-primary);
+  color: var(--text-main);
+  padding: 14px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideInRight 0.3s ease forwards;
+}
+
+/* 오른쪽 슬라이드 등장 키프레임 애니메이션 */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

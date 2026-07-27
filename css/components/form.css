@@ -1,0 +1,61 @@
+/* ==========================================================================
+   폼 및 입력 필드 컴포넌트 스타일시트 (Form & Input Controls)
+   - 텍스트 입력창, 텍스트에어리어, 라벨 스타일
+   - 포커스 시 네온 글로우 효과 및 에러 메시지
+   ========================================================================== */
+
+/* 폼 그룹 컨테이너 */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* 입력 필드 라벨 */
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+}
+
+/* 범용 입력 폼 컨트롤 (Input / Textarea / Select) */
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(11, 13, 23, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+[data-theme="light"] .form-control {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* 입력창 포커스 (Focus) 네온 효과 */
+.form-control:focus {
+  border-color: var(--cyan-primary);
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+/* 비밀번호 힌트 문구 */
+.password-hint {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--cyan-primary);
+  margin-top: 6px;
+  font-family: var(--font-code);
+}
+
+/* 에러 메시지 빨간색 필드 */
+.error-msg {
+  color: #ff4757;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  font-weight: 500;
+}

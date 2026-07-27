@@ -1,0 +1,161 @@
+/* ==========================================================================
+   카드 및 패널 컴포넌트 스타일시트 (Card & Panel Components)
+   - 글래스모피즘 3D 패널 (Glassmorphism Panel)
+   - 주요 작업물 갤러리 프로젝트 카드
+   - 자기소개 프로필 카드 및 히어로 HUD 테크 카드
+   ========================================================================== */
+
+/* 1. 글래스모피즘 기본 패널 컴포넌트 */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-normal);
+}
+
+.glass-panel:hover {
+  border-color: var(--border-glow);
+  box-shadow: 0 12px 40px rgba(0, 240, 255, 0.15);
+}
+
+/* 2. 프로젝트 갤러리 그리드 및 프로젝트 카드 컴포넌트 */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-thumb {
+  height: 180px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* 분야별 썸네일 그라데이션 배경 */
+.thumb-vibe { background: linear-gradient(135deg, rgba(112, 0, 255, 0.2), rgba(0, 240, 255, 0.1)); }
+.thumb-aero { background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(0, 150, 255, 0.1)); }
+.thumb-mech { background: linear-gradient(135deg, rgba(255, 184, 0, 0.2), rgba(255, 100, 0, 0.1)); }
+
+.thumb-icon {
+  font-size: 4rem;
+  opacity: 0.4;
+  color: var(--text-main);
+  transition: transform var(--transition-normal);
+}
+
+.project-card:hover .thumb-icon {
+  transform: scale(1.15);
+  opacity: 0.8;
+}
+
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 13, 23, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.project-card:hover .thumb-overlay {
+  opacity: 1;
+}
+
+.btn-preview {
+  color: var(--cyan-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.project-info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.project-year {
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.project-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.project-brief {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.project-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 12px;
+  font-size: 0.8rem;
+  color: var(--cyan-primary);
+}
+
+/* 3. 히어로 우측 HUD 테크 카드 (Tech Card) */
+.tech-card-wrapper {
+  position: relative;
+}
+
+.tech-card-glow {
+  position: absolute;
+  inset: -10px;
+  background: linear-gradient(45deg, var(--cyan-primary), var(--purple-accent));
+  border-radius: 24px;
+  filter: blur(20px);
+  opacity: 0.3;
+}
+
+.tech-card {
+  position: relative;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--cyan-primary);
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+}
+
+.card-hud-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  color: var(--cyan-primary);
+  margin-bottom: 24px;
+  border-bottom: 1px dashed rgba(0, 240, 255, 0.3);
+  padding-bottom: 8px;
+}

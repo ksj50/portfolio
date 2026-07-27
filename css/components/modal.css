@@ -1,0 +1,128 @@
+/* ==========================================================================
+   모달 및 팝업 대화상자 컴포넌트 스타일시트 (Modal Dialog Components)
+   - 백드롭(Backdrop) 블러 및 오버레이
+   - 모달 윈도우 박스, 헤더, 바디, 푸터 규격
+   - 프로젝트 상세 모달 및 관리자 편집 모달
+   ========================================================================== */
+
+/* 모달 전체 백드롭 배경 오버레이 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 18, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+/* 모달 활성화 상태 */
+.modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 모달 본체 대화상자 박스 (최대 너비 640px) */
+.modal-box {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 36px;
+  position: relative;
+  transform: translateY(20px);
+  transition: transform var(--transition-normal);
+}
+
+.modal-backdrop.active .modal-box {
+  transform: translateY(0);
+}
+
+/* 닫기 (X) 버튼 */
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.modal-close:hover {
+  color: var(--cyan-primary);
+}
+
+/* 모달 헤더 구역 */
+.modal-header {
+  margin-bottom: 24px;
+}
+
+.modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  margin-top: 6px;
+}
+
+/* 모달 바디 상단 대표 이미지/3D 플레이스홀더 영역 */
+.modal-image-box {
+  height: 200px;
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.modal-default-icon {
+  font-size: 4rem;
+  color: var(--cyan-primary);
+  opacity: 0.6;
+}
+
+/* 모달 세부 단락 세션 */
+.modal-section {
+  margin-bottom: 20px;
+}
+
+.modal-section h4 {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--cyan-primary);
+  margin-bottom: 8px;
+}
+
+.modal-list {
+  padding-left: 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.modal-list li {
+  margin-bottom: 4px;
+}
+
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 모달 하단 푸터 액션 구역 */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}

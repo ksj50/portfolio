@@ -1,0 +1,19 @@
+/* ==========================================================================
+   메인 CSS 통합 매니페스트 파일 (Main CSS Manifest)
+   - 전역 베이스, 테마 변수 및 모듈화된 UI 컴포넌트 임포트
+   ========================================================================== */
+
+/* 1. 기본 스타일, 폰트 및 테마 변수 모듈 */
+@import url('base.css');
+
+/* 2. 재사용 가능한 컴포넌트 모듈 세트 */
+@import url('components/button.css');
+@import url('components/badge.css');
+@import url('components/card.css');
+@import url('components/form.css');
+@import url('components/modal.css');
+@import url('components/navbar.css');
+@import url('components/toast.css');
+
+/* 3. 섹션 레이아웃 매핑 모듈 */
+@import url('layout.css');
