@@ -37,6 +37,10 @@
   transform: translateY(0);
 }
 
+.modal-box.modal-admin {
+  max-width: 780px;
+}
+
 .modal-close {
   position: absolute;
   top: 20px;
@@ -46,6 +50,7 @@
   color: var(--text-muted);
   font-size: 1.8rem;
   cursor: pointer;
+  z-index: 10;
 }
 
 .modal-close:hover {
@@ -53,7 +58,7 @@
 }
 
 .modal-header {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .modal-title {
@@ -112,9 +117,10 @@
   gap: 12px;
   padding-top: 20px;
   border-top: 1px solid var(--border-color);
+  margin-top: 20px;
 }
 
-/* Admin Specific */
+/* Admin Specific & Dashboard Tabs */
 .admin-hint-text {
   color: var(--text-muted);
   font-size: 0.9rem;
@@ -123,7 +129,7 @@
 
 .password-hint {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--cyan-primary);
   margin-top: 6px;
 }
@@ -132,4 +138,201 @@
   color: #ff4757;
   font-size: 0.85rem;
   margin-top: 10px;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.storage-notice {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+/* Admin Tabs Navigation */
+.admin-tab-nav {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+  overflow-x: auto;
+}
+
+.admin-tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.admin-tab-btn:hover {
+  color: var(--text-light);
+}
+
+.admin-tab-btn.active {
+  color: var(--cyan-primary);
+  border-bottom-color: var(--cyan-primary);
+}
+
+/* Tab Contents */
+.admin-tab-content {
+  display: none;
+}
+
+.admin-tab-content.active {
+  display: block;
+}
+
+.tab-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Form Layouts */
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-col {
+  flex: 1;
+}
+
+/* Project Editor & Admin Lists */
+.admin-project-editor {
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  background: rgba(18, 24, 41, 0.6);
+  border: 1px solid var(--border-color);
+}
+
+.editor-sub-title {
+  font-size: 1rem;
+  color: var(--cyan-primary);
+  margin-bottom: 16px;
+  font-family: var(--font-heading);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.admin-project-list-wrapper {
+  margin-top: 20px;
+}
+
+.list-heading {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.admin-project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.admin-project-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.admin-project-item:hover {
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.proj-item-info h5 {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.proj-item-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.proj-item-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-xs {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+}
+
+/* Settings Box */
+.settings-box {
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.settings-box h4 {
+  font-size: 1rem;
+  color: var(--cyan-primary);
+  margin-bottom: 6px;
+}
+
+.setting-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.hazard-zone {
+  border-color: rgba(255, 71, 87, 0.4);
+  background: rgba(255, 71, 87, 0.05);
+}
+
+.hazard-zone h4 {
+  color: #ff4757;
+}
+
+.btn-danger {
+  background: #ff4757;
+  color: #fff;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #ff6b81;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
 }

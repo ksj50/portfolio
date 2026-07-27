@@ -416,66 +416,10 @@
     </div>
   </div>
 
-  <!-- Admin Login & Edit Modal -->
+  <!-- Admin Login & Edit Modal (Mounted via AdminDashboard Component) -->
   <div class="modal-backdrop" id="adminModal">
-    <div class="modal-box glass-panel modal-admin">
-      <button class="modal-close" id="closeAdminModal">&times;</button>
-      
-      <!-- State 1: Admin Login View -->
-      <div id="adminLoginView">
-        <div class="modal-header">
-          <span class="badge badge-vibe"><i class="fa-solid fa-shield-halved"></i> ADMIN SECURITY</span>
-          <h2 class="modal-title">나만 편집가능한 자기소개 로그인</h2>
-        </div>
-        <div class="modal-body">
-          <p class="admin-hint-text">
-            홍길동 본인 전용 관리자 페이지입니다.<br>
-            비밀번호를 입력하시면 자기소개글 및 역량을 실시간으로 수정하실 수 있습니다.
-          </p>
-          <div class="form-group">
-            <label for="adminPassword"><i class="fa-solid fa-key"></i> 관리자 비밀번호</label>
-            <input type="password" id="adminPassword" class="form-control" placeholder="비밀번호 입력 (기본값: admin123)">
-            <span class="password-hint">💡 테스트용 초기 비밀번호: <code>admin123</code></span>
-          </div>
-          <div id="adminLoginError" class="error-msg" style="display:none;">비밀번호가 일치하지 않습니다.</div>
-        </div>
-        <div class="modal-footer">
-          <button class="btn btn-primary btn-full" id="submitAdminLogin">
-            <i class="fa-solid fa-right-to-bracket"></i> 로그인 및 편집기 열기
-          </button>
-        </div>
-      </div>
-
-      <!-- State 2: Admin Edit View (Visible after login) -->
-      <div id="adminEditView" style="display: none;">
-        <div class="modal-header">
-          <span class="badge badge-green"><i class="fa-solid fa-user-gear"></i> EDIT MODE ACTIVE</span>
-          <h2 class="modal-title">자기소개 실시간 편집기</h2>
-        </div>
-        <div class="modal-body">
-          <div class="form-group">
-            <label for="editHeadline"><i class="fa-solid fa-heading"></i> 대표 타이틀 문구</label>
-            <input type="text" id="editHeadline" class="form-control">
-          </div>
-          <div class="form-group">
-            <label for="editText"><i class="fa-solid fa-align-left"></i> 본문 자기소개 내용</label>
-            <textarea id="editText" class="form-control" rows="5"></textarea>
-          </div>
-          <div class="form-group">
-            <label for="editSkills"><i class="fa-solid fa-tags"></i> 역량 스킬 태그 (쉼표로 구분)</label>
-            <input type="text" id="editSkills" class="form-control" placeholder="3D 모델링, 드론 제어, Vibe Coding...">
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button class="btn btn-primary" id="saveAdminChanges">
-            <i class="fa-solid fa-floppy-disk"></i> 변경사항 즉시 저장
-          </button>
-          <button class="btn btn-outline" id="logoutAdmin">
-            <i class="fa-solid fa-right-from-bracket"></i> 로그아웃
-          </button>
-        </div>
-      </div>
-
+    <div class="modal-box glass-panel modal-admin" id="adminModalBox">
+      <!-- AdminDashboard.js dynamic component mount target -->
     </div>
   </div>
 

@@ -6,19 +6,10 @@
  */
 
 import { renderBadge } from './Badge.js';
-import { projectData } from '../data/projectsData.js';
+import { getProjectsData } from '../utils/storage.js';
 
 /**
  * 주요 작업물 갤러리 프로젝트 카드 단일 HTML 생성 함수
- * @param {Object} data - 프로젝트 데이터 객체
- * @param {string} data.id - 프로젝트 키 (p1, p2 등)
- * @param {string} data.title - 프로젝트 제목
- * @param {string} data.brief - 한 줄 요약
- * @param {string} data.year - 년도
- * @param {string} data.category - 분야 타입 (vibe, aero, mech)
- * @param {string} data.thumbIcon - 대표 아이콘
- * @param {string} data.techStack - 사용 기술 요약
- * @returns {string} 프로젝트 카드 HTML 마크다운
  */
 export function renderProjectCard({ id, title, brief, year, category, thumbIcon, techStack }) {
   const badgeTypeMap = {
@@ -64,11 +55,16 @@ export function renderProjectCard({ id, title, brief, year, category, thumbIcon,
 export function renderProjectGallery(containerEl) {
   if (!containerEl) return;
 
+  const projectsData = getProjectsData();
+
   const categoryMap = {
     '바이브 코딩 & 웹/앱': 'vibe',
     '항공우주 & 드론': 'aero',
     '기계 & 3D CAD': 'mech',
-    '항공우주 공학': 'aero'
+    '항공우주 공학': 'aero',
+    'vibe': 'vibe',
+    'aero': 'aero',
+    'mech': 'mech'
   };
 
   const iconMap = {
@@ -77,17 +73,19 @@ export function renderProjectGallery(containerEl) {
     'mech': 'fa-solid fa-gear'
   };
 
-  const cardsHtml = Object.keys(projectData).map(key => {
-    const item = projectData[key];
-    const cat = categoryMap[item.badge] || 'vibe';
+  const cardsHtml = Object.keys(projectsData).map(key => {
+    const item = projectsData[key];
+    const cat = item.category || categoryMap[item.badge] || 'vibe';
+    const techStr = Array.isArray(item.tech) ? item.tech.slice(0, 3).join(', ') : (item.tech || '');
+
     return renderProjectCard({
-      id: key,
+      id: item.id || key,
       title: item.title,
       brief: item.overview,
-      year: '2024~2026',
+      year: item.period || '2024~2026',
       category: cat,
       thumbIcon: iconMap[cat] || 'fa-solid fa-microchip',
-      techStack: item.tech.slice(0, 3).join(', ')
+      techStack: techStr
     });
   }).join('');
 

@@ -5,7 +5,7 @@
  * ==========================================================================
  */
 
-import { projectData } from '../data/projectsData.js';
+import { getProjectsData } from '../utils/storage.js';
 
 /**
  * 모달 컴포넌트 열기 함수
@@ -40,16 +40,29 @@ export function showProjectDetailModal(pid) {
   const modalTechTags = document.getElementById('modalTechTags');
   const modalLiveBtn = document.getElementById('modalLiveBtn');
 
-  const data = projectData[pid] || projectData['p1'];
+  const projectsData = getProjectsData();
+  const data = projectsData[pid] || Object.values(projectsData)[0] || {
+    badge: '프로젝트',
+    title: '프로젝트 상세 정보',
+    overview: '상세 정보가 없습니다.',
+    roles: [],
+    tech: [],
+    liveUrl: '#'
+  };
+
   if (!projectModal) return;
 
-  if (modalBadge) modalBadge.textContent = data.badge;
+  if (modalBadge) modalBadge.textContent = data.badge || '프로젝트';
   if (modalTitle) modalTitle.textContent = data.title;
   if (modalOverview) modalOverview.textContent = data.overview;
 
   if (modalRoleList) {
     modalRoleList.innerHTML = '';
-    data.roles.forEach(role => {
+    const roles = Array.isArray(data.roles) && data.roles.length > 0 
+      ? data.roles 
+      : (data.overview ? [data.overview] : ['주요 역할 및 성과 작성됨']);
+    
+    roles.forEach(role => {
       const li = document.createElement('li');
       li.textContent = role;
       modalRoleList.appendChild(li);
@@ -58,7 +71,11 @@ export function showProjectDetailModal(pid) {
 
   if (modalTechTags) {
     modalTechTags.innerHTML = '';
-    data.tech.forEach(t => {
+    const techArr = Array.isArray(data.tech) 
+      ? data.tech 
+      : (typeof data.tech === 'string' ? data.tech.split(',').map(s => s.trim()) : []);
+
+    techArr.forEach(t => {
       const span = document.createElement('span');
       span.className = 'tag';
       span.textContent = t;
@@ -66,7 +83,7 @@ export function showProjectDetailModal(pid) {
     });
   }
 
-  // 시연/배포 링크 버튼 URL 바인딩 (요청된 AI Studio 링크 연결)
+  // 시연/배포 링크 버튼 URL 바인딩
   if (modalLiveBtn) {
     modalLiveBtn.href = data.liveUrl || 'https://ai.studio/apps/ff12c648-8c84-444f-a1ce-fa870ec26b11';
     modalLiveBtn.setAttribute('target', '_blank');
